@@ -1,0 +1,3 @@
+import {getStore} from '@netlify/blobs';
+import {validToken,unauthorized} from './auth-utils.mjs';
+export default async (req)=>{if(req.method!=='POST')return new Response('Method not allowed',{status:405});if(!validToken(req))return unauthorized();try{const data=await req.json();if(!Array.isArray(data)||data.length!==30||data.some(x=>!Array.isArray(x)||x.length<2||typeof x[0]!=='string'||typeof x[1]!=='string'))return new Response('Invalid letter format',{status:400});await getStore('loveletters').setJSON('letters',data);return new Response('Saved',{status:200,headers:{'Cache-Control':'no-store'}})}catch{return new Response('Save error',{status:500})}};
