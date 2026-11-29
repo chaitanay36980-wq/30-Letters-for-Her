@@ -1,6 +1,8 @@
 30 LETTERS — PASSWORD-PROTECTED DEPLOY PACKAGE
 
-Deploy this folder to Netlify. In Site configuration > Environment variables set:
+Deploy the repository to Netlify. Netlify publishes the static files in public/ and deploys the functions separately from netlify/functions/.
+
+Set these environment variables:
 AUTH_PASSWORD = a unique strong password for Noor and the admin editor
 AUTH_SECRET = a long random secret (at least 32 random characters)
 
